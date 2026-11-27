@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — VÉRO | Fashion For All</title>
+<meta name="description" content="VÉRO checkout — delivery address, order summary and payment via Meezan Bank transfer or JazzCash.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/webp" href="assets/vero-mark.webp">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Archivo',system-ui,sans-serif;color:#111;line-height:1.55;background:#fff}
+.hd{background:#0a0a0a;color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+.hd .nm{font-weight:900;letter-spacing:.14em;font-size:1.2rem}
+.hd a{color:#fff;text-decoration:none;font-size:.85rem;font-weight:600;letter-spacing:.08em}
+.wrap{max-width:1020px;margin:0 auto;padding:38px 20px 60px}
+h1{font-size:clamp(1.5rem,4vw,2.1rem);font-weight:900;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:26px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid #e6e6e6;border-radius:10px;padding:22px;background:#fff}
+.card.sum{background:#fafafa}
+h2{font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px}
+label{display:block;font-size:.8rem;font-weight:600;margin:13px 0 5px}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid #d8d8d8;border-radius:7px;font:inherit;font-size:.92rem;background:#fff}
+textarea{resize:vertical;min-height:64px}
+.sitem{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid #eee}
+.sitem img{width:46px;height:58px;object-fit:cover;border-radius:5px}
+.sitem .n{font-weight:600;font-size:.88rem;line-height:1.3}
+.sitem .s{font-size:.74rem;color:#6f6f6f}
+.sitem .p{margin-left:auto;font-weight:700;font-size:.88rem;white-space:nowrap}
+.trow{display:flex;justify-content:space-between;margin-top:10px;font-size:.92rem}
+.trow.grand{font-weight:800;font-size:1.05rem;border-top:1px solid #e2e2e2;padding-top:12px}
+.pay{border:1px solid #e6e6e6;border-radius:8px;padding:12px 14px;margin-top:10px;display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.pay input{width:auto;margin-top:3px}
+.pay b{font-size:.92rem}
+.pay span{display:block;font-size:.78rem;color:#555}
+.btn{display:block;width:100%;margin-top:20px;background:#0a0a0a;color:#fff;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.88rem;padding:16px;border:0;border-radius:3px;cursor:pointer}
+.note{font-size:.78rem;color:#6f6f6f;margin-top:12px}
+.ok{display:none;border:1px solid #bfe6c8;background:#f2fbf4;border-radius:10px;padding:20px;margin-top:22px}
+.ok b{font-size:1.02rem}
+.empty{color:#6f6f6f;text-align:center;padding:26px 0}
+.ft{background:#0a0a0a;color:#9a9a9a;text-align:center;padding:20px;font-size:.82rem}
+</style>
+</head>
+<body>
+<div class="hd"><span class="nm">VÉRO</span><a href="index">← CONTINUE SHOPPING</a></div>
+<div class="wrap">
+<h1>Checkout</h1>
+<div class="grid">
+  <form class="card" id="coForm">
+    <h2>Delivery Address</h2>
+    <label for="fName">Full name *</label>
+    <input id="fName" required autocomplete="name" placeholder="e.g. Ali Raza">
+    <label for="fPhone">Mobile number (WhatsApp) *</label>
+    <input id="fPhone" required autocomplete="tel" placeholder="03XX XXXXXXX">
+    <label for="fEmail">Email (optional)</label>
+    <input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com">
+    <label for="fAddr">Complete address *</label>
+    <textarea id="fAddr" required placeholder="House, street, area"></textarea>
+    <label for="fCity">City *</label>
+    <input id="fCity" required autocomplete="address-level2" placeholder="e.g. Lahore">
+    <label for="fNote">Order notes (optional)</label>
+    <input id="fNote" placeholder="Anything we should know?">
+    <h2 style="margin-top:24px">Payment Method</h2>
+    <label class="pay"><input type="radio" name="pay" value="Cash on Delivery" checked><span><b>Cash on Delivery</b><span>Payment delivery ke waqt — cash mein.</span></span></label>
+    <label class="pay"><input type="radio" name="pay" value="Bank Transfer — Meezan Bank"><span><b>Bank Transfer — Meezan Bank</b><span>MUHAMMAD AFZAL · A/C 02480104245212 · IBAN PK49MEZN0002480104245212</span></span></label>
+    <label class="pay"><input type="radio" name="pay" value="JazzCash"><span><b>JazzCash</b><span>0306 9878143 — Muhammad Afzal</span></span></label>
+    <div id="payDetail" style="border:1px dashed #c9a227;background:#fffdf4;border-radius:8px;padding:13px 15px;margin-top:12px;font-size:.86rem;line-height:1.55"></div>
+    <button class="btn" type="submit">Place Order on WhatsApp</button>
+    <p class="note">Order abhi WhatsApp par confirm hota hai — payment details aur delivery charges wahi final honge. Online payment gateway official launch (apne domain) ke sath live hoga.</p>
+    <div class="ok" id="okBox"><b>Shukriya! Aap ka order tayyar hai.</b><p style="margin-top:6px;font-size:.9rem">WhatsApp khul gaya hoga — wahan Send dabate hi order hamare paas pohanch jaye ga. Agar WhatsApp na khula ho to hamein is number par message kar dein: <b>0306 9878143</b>.</p><p style="margin-top:6px;font-size:.9rem" id="okRef"></p></div>
+  </form>
+  <div class="card sum">
+    <h2>Order Summary</h2>
+    <div id="sumItems"></div>
+    <div class="trow"><span>Subtotal</span><span id="sumSub">Rs. 0</span></div>
+    <div class="trow"><span>Delivery</span><span>Confirm on WhatsApp</span></div>
+    <div class="trow grand"><span>Total</span><span id="sumTotal">Rs. 0</span></div>
+    <p class="note">Prices launch samples hain — final price order confirmation par.</p>
+  </div>
+</div>
+</div>
+<div class="ft">© 2026 VÉRO — Fashion For All · <a href="index" style="color:#c9c9c9">Home</a> · <a href="contact" style="color:#c9c9c9">Contact</a> · <a href="policies" style="color:#c9c9c9">Policies</a></div>
+<script>
+(function(){
+var KEY='vero_cart_v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function money(n){return 'Rs. '+n.toLocaleString('en-PK')}
+var cart=load(),box=document.getElementById('sumItems'),total=0;
+if(!cart.length){box.innerHTML='<div class="empty">Aap ka bag khaali hai.<br><a href="index" style="color:#2f7fb8;font-weight:600">Store se products add karein</a></div>'}
+else{cart.forEach(function(it){total+=it.price*it.qty;var d=document.createElement('div');d.className='sitem';d.innerHTML='<img src="'+it.img+'" alt=""><div><div class="n">'+it.name+'</div><div class="s">Size: '+it.size+' · Qty: '+it.qty+'</div></div><div class="p">'+money(it.price*it.qty)+'</div>';box.appendChild(d)})}
+document.getElementById('sumSub').textContent=money(total);
+document.getElementById('sumTotal').textContent=money(total);
+var PAYD={
+'Cash on Delivery':'<b>Cash on Delivery:</b> Aap ko abhi kuch pay nahi karna — payment apne order ki <b>delivery ke waqt cash</b> mein dein. Delivery charges WhatsApp par confirm honge. Order confirm karne ke liye neeche wala button dabayein — tafseel WhatsApp par jayegi.',
+'Bank Transfer — Meezan Bank':'<b>Meezan Bank Transfer:</b><br>Account Title: MUHAMMAD AFZAL<br>Account No: 02480104245212<br>IBAN: PK49MEZN0002480104245212<br>Payment ke baad <b>screenshot WhatsApp (0306 9878143)</b> par bhej dein — order usi waqt confirm ho jaye ga.',
+'JazzCash':'<b>JazzCash:</b> Number <b>0306 9878143</b> (Muhammad Afzal) par payment bhejein. Payment ke baad <b>screenshot WhatsApp</b> par bhej dein — order usi waqt confirm ho jaye ga.'};
+function showPay(){var v=document.querySelector('input[name="pay"]:checked').value;document.getElementById('payDetail').innerHTML=PAYD[v]||''}
+document.querySelectorAll('input[name="pay"]').forEach(function(r){r.addEventListener('change',showPay)});showPay();
+document.getElementById('coForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  if(!cart.length){alert('Bag khaali hai — pehle products add karein.');return}
+  var name=document.getElementById('fName').value.trim(),phone=document.getElementById('fPhone').value.trim(),email=document.getElementById('fEmail').value.trim(),addr=document.getElementById('fAddr').value.trim(),city=document.getElementById('fCity').value.trim(),note=document.getElementById('fNote').value.trim();
+  var pay=document.querySelector('input[name="pay"]:checked').value;
+  var ref='VRO-'+Date.now().toString().slice(-6);
+  var lines=['New Order — VÉRO ('+ref+')','--------------------------'];
+  cart.forEach(function(it){lines.push('• '+it.name+' | Size: '+it.size+' | Qty: '+it.qty+' | '+money(it.price*it.qty))});
+  lines.push('--------------------------','Total: '+money(total),'','Name: '+name,'Phone: '+phone);
+  if(email)lines.push('Email: '+email);
+  lines.push('Address: '+addr+', '+city,'Payment: '+pay);
+  if(note)lines.push('Notes: '+note);
+  var url='https://wa.me/923069878143?text='+encodeURIComponent(lines.join('\n'));
+  document.getElementById('okRef').textContent='Order reference: '+ref+' — payment se pehle ye reference WhatsApp par confirm kar lein.';
+  document.getElementById('okBox').style.display='block';
+  window.open(url,'_blank');
+});
+})();
+</script>
+<style>.ck-bar{position:fixed;left:12px;right:12px;bottom:12px;background:#0a0a0a;color:#eee;border-radius:10px;padding:14px 16px;display:none;z-index:200;box-shadow:0 12px 32px rgba(0,0,0,.35);font-size:.82rem;line-height:1.45;font-family:'Archivo',system-ui,sans-serif}.ck-bar.show{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.ck-bar p{flex:1;min-width:220px}.ck-bar button{border:0;border-radius:20px;padding:8px 18px;font-weight:700;cursor:pointer;font-size:.8rem}.ck-ok{background:#c99700;color:#111}.ck-no{background:transparent;color:#ccc;border:1px solid #555}</style>
+<div class="ck-bar" id="ckBar" role="dialog" aria-label="Cookie consent"><p>We use cookies to improve your experience and analyse our traffic. By clicking Accept, you consent to our use of cookies.</p><button class="ck-ok" id="ckOk" type="button">Accept</button><button class="ck-no" id="ckNo" type="button">Decline</button></div>
+<script>(function(){try{var k='vero_cookie_consent',v=localStorage.getItem(k),b=document.getElementById('ckBar');if(!v){b.classList.add('show')}function set(x){try{localStorage.setItem(k,x)}catch(e){}b.classList.remove('show')}document.getElementById('ckOk').addEventListener('click',function(){set('accepted')});document.getElementById('ckNo').addEventListener('click',function(){set('declined')})}catch(e){}})();</script>
+</body>
+</html>

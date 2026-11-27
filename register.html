@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account — VÉRO | Fashion For All</title>
+<meta name="description" content="Create your VÉRO account for faster checkout and order tracking — or check out as a guest anytime.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/webp" href="assets/vero-mark.webp">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Archivo',system-ui,sans-serif;color:#111;line-height:1.55;background:#fafafa}
+.hd{background:#0a0a0a;color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+.hd .nm{font-weight:900;letter-spacing:.14em;font-size:1.2rem}
+.hd a{color:#fff;text-decoration:none;font-size:.85rem;font-weight:600;letter-spacing:.08em}
+.wrap{max-width:440px;margin:0 auto;padding:44px 20px 60px}
+h1{font-size:1.6rem;font-weight:900;text-transform:uppercase;text-align:center}
+.sub{text-align:center;color:#6f6f6f;font-size:.9rem;margin-top:6px}
+.card{border:1px solid #e6e6e6;border-radius:10px;padding:24px;background:#fff;margin-top:24px}
+label{display:block;font-size:.8rem;font-weight:600;margin:13px 0 5px}
+input{width:100%;padding:11px 12px;border:1px solid #d8d8d8;border-radius:7px;font:inherit;font-size:.92rem}
+.btn{display:block;width:100%;margin-top:20px;background:#0a0a0a;color:#fff;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.88rem;padding:15px;border:0;border-radius:3px;cursor:pointer;text-align:center;text-decoration:none}
+.btn.ghost{background:#fff;color:#111;border:1px solid #111}
+.alt{text-align:center;font-size:.88rem;margin-top:16px}
+.alt a{color:#2f7fb8;font-weight:700}
+.msg{display:none;border:1px solid #f0d48a;background:#fffaf0;border-radius:8px;padding:14px 16px;margin-top:18px;font-size:.88rem}
+.ft{background:#0a0a0a;color:#9a9a9a;text-align:center;padding:20px;font-size:.82rem}
+</style>
+</head>
+<body>
+<div class="hd"><span class="nm">VÉRO</span><a href="index">← BACK TO STORE</a></div>
+<div class="wrap">
+<h1>Create Account</h1>
+<p class="sub">Account se checkout tez hota hai aur orders track hote hain.</p>
+<form class="card" id="regForm">
+  <label for="rName">Full name</label>
+  <input id="rName" required autocomplete="name" placeholder="e.g. Ali Raza">
+  <label for="rEmail">Email address</label>
+  <input id="rEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+  <label for="rPhone">Mobile number (WhatsApp)</label>
+  <input id="rPhone" required autocomplete="tel" placeholder="03XX XXXXXXX">
+  <label for="rPass">Password</label>
+  <input id="rPass" type="password" required autocomplete="new-password" placeholder="••••••••">
+  <label for="rPass2">Confirm password</label>
+  <input id="rPass2" type="password" required autocomplete="new-password" placeholder="••••••••">
+  <button class="btn" type="submit">Create Account</button>
+  <div class="msg" id="regMsg"><b>Accounts official launch par live honge.</b><br>Aap ki tafseel mehfooz hai — launch par yehi form se account ban jaye ga. Filhal <b>guest checkout</b> se foran order karein:<br><a href="checkout" style="color:#2f7fb8;font-weight:700">Guest checkout par jayein →</a></div>
+  <p class="alt">Pehle se account hai? <a href="login">Login karein</a></p>
+  <a class="btn ghost" href="checkout">Continue as Guest</a>
+</form>
+</div>
+<div class="ft">© 2026 VÉRO — Fashion For All · <a href="index" style="color:#c9c9c9">Home</a> · <a href="contact" style="color:#c9c9c9">Contact</a> · <a href="policies" style="color:#c9c9c9">Policies</a></div>
+<script>document.getElementById('regForm').addEventListener('submit',function(e){e.preventDefault();var a=document.getElementById('rPass').value,b=document.getElementById('rPass2').value;if(a!==b){alert('Passwords match nahi ho rahe — dobara check karein.');return}document.getElementById('regMsg').style.display='block'});</script>
+<style>.ck-bar{position:fixed;left:12px;right:12px;bottom:12px;background:#0a0a0a;color:#eee;border-radius:10px;padding:14px 16px;display:none;z-index:200;box-shadow:0 12px 32px rgba(0,0,0,.35);font-size:.82rem;line-height:1.45;font-family:'Archivo',system-ui,sans-serif}.ck-bar.show{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.ck-bar p{flex:1;min-width:220px}.ck-bar button{border:0;border-radius:20px;padding:8px 18px;font-weight:700;cursor:pointer;font-size:.8rem}.ck-ok{background:#c99700;color:#111}.ck-no{background:transparent;color:#ccc;border:1px solid #555}</style>
+<div class="ck-bar" id="ckBar" role="dialog" aria-label="Cookie consent"><p>We use cookies to improve your experience and analyse our traffic. By clicking Accept, you consent to our use of cookies.</p><button class="ck-ok" id="ckOk" type="button">Accept</button><button class="ck-no" id="ckNo" type="button">Decline</button></div>
+<script>(function(){try{var k='vero_cookie_consent',v=localStorage.getItem(k),b=document.getElementById('ckBar');if(!v){b.classList.add('show')}function set(x){try{localStorage.setItem(k,x)}catch(e){}b.classList.remove('show')}document.getElementById('ckOk').addEventListener('click',function(){set('accepted')});document.getElementById('ckNo').addEventListener('click',function(){set('declined')})}catch(e){}})();</script>
+</body>
+</html>
