@@ -69,6 +69,12 @@ h1{font-size:clamp(1.4rem,3.4vw,2rem);font-weight:900;line-height:1.2;margin-top
 .acc .ahead{width:100%;background:none;border:0;padding:17px 2px;font:inherit;font-size:.98rem;display:flex;justify-content:space-between;cursor:pointer;text-align:left}
 .acc .abody{display:none;padding:0 2px 17px;color:#444;font-size:.92rem}
 .acc .aitem.open .abody{display:block}
+.carelabel{background:#f8f4ec;border:1px solid #d9d2c0;outline:1px dashed #b3a888;outline-offset:-7px;padding:22px 18px;text-align:center;max-width:430px}
+.cl-brand{font-family:Georgia,'Times New Roman',serif;font-size:1.35rem;font-weight:700;letter-spacing:.35em;text-indent:.35em;color:#14213d}
+.cl-line{font-size:.74rem;letter-spacing:.18em;color:#444;margin-top:9px;text-transform:uppercase}
+.cl-care{font-size:.86rem;line-height:1.65;color:#333;margin-top:12px}
+.cl-made{font-weight:700;color:#14213d;margin-top:12px}
+
 .acc .aitem.open .aplus{transform:rotate(45deg)}
 .aplus{transition:.25s}
 .tabs{display:flex;gap:34px;margin:46px 0 6px;border-bottom:2px solid #eee}
@@ -142,6 +148,7 @@ window.setCur=function(x){try{localStorage.setItem('vero_cur',x)}catch(e){}locat
         <div class="aitem open"><button class="ahead" type="button">Description <span class="aplus">+</span></button><div class="abody" id="accDesc"></div></div>
         <div class="aitem"><button class="ahead" type="button">Delivery Details <span class="aplus">+</span></button><div class="abody">We deliver worldwide — to Pakistan and to every other country. Orders are dispatched within 2–4 working days after confirmation on WhatsApp. Delivery charges and delivery time for your country are confirmed at order confirmation. Cash on Delivery is available within Pakistan — pay when your order arrives. International orders are prepaid (bank transfer / JazzCash); please share the payment screenshot on WhatsApp.</div></div>
         <div class="aitem"><button class="ahead" type="button">Returns &amp; Exchange <span class="aplus">+</span></button><div class="abody">Size exchange is possible within 7 days — the item must be unused, with its tags on and the packaging intact. If a wrong or defective item arrives, we send a replacement completely free. For an exchange, message us on WhatsApp with your order reference.</div></div>
+        <div class="aitem"><button class="ahead" type="button">Care Label <span class="aplus">+</span></button><div class="abody"><div class="carelabel"><div class="cl-brand">VÉRO</div><div class="cl-line">Style: <span id="careStyle">VRO-MEN-001</span> — Denim Wear</div><div class="cl-line">100% Cotton</div><div class="cl-care">Machine wash cold (30°C) • Wash inside out with similar colors • Do not bleach • Do not tumble dry • Warm iron on reverse • Do not dry clean</div><div class="cl-line cl-made">Made in Pakistan</div></div></div></div>
       </div>
     </div>
   </div>
@@ -186,7 +193,7 @@ function refresh(){
   img.style.transform=zoomOn?'scale(1.9)':'';
   document.getElementById('washName').textContent=selWash;
   document.getElementById('sizeName').textContent=selSize;
-  document.getElementById('pSku').textContent=sku();
+  document.getElementById('pSku').textContent=sku();var cs=document.getElementById('careStyle');if(cs)cs.textContent='VRO-'+CAT3+'-'+('00'+(IDX[slug]||1)).slice(-3);
   document.querySelectorAll('#thumbRow button').forEach(function(b){b.classList.toggle('on',(b.dataset.wash===selWash&&!zoomOn)||(zoomOn&&b.dataset.zoom==='1'))});
   var fm=document.getElementById('fbtMainVar'); if(fm)fm.textContent=selWash+' / '+selSize;
 }
