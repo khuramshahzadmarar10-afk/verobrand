@@ -69,6 +69,15 @@ h1{font-size:clamp(1.4rem,3.4vw,2rem);font-weight:900;line-height:1.2;margin-top
 .acc .ahead{width:100%;background:none;border:0;padding:17px 2px;font:inherit;font-size:.98rem;display:flex;justify-content:space-between;cursor:pointer;text-align:left}
 .acc .abody{display:none;padding:0 2px 17px;color:#444;font-size:.92rem}
 .acc .aitem.open .abody{display:block}
+.carelabel{background:#f8f4ec;border:1px solid #d9d2c0;outline:1px dashed #b3a888;outline-offset:-7px;padding:20px 16px;text-align:center;max-width:430px}
+.cl-brand{font-family:Georgia,'Times New Roman',serif;font-size:1.3rem;font-weight:700;letter-spacing:.35em;text-indent:.35em;color:#14213d}
+.cl-line{font-size:.74rem;letter-spacing:.16em;color:#444;margin-top:9px;text-transform:uppercase}
+.cl-care{margin-top:11px;display:flex;flex-direction:column;gap:4px}
+.cl-care span{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:#333}
+.cl-syms{margin-top:13px;display:flex;justify-content:center;gap:11px}
+.cl-syms svg{width:27px;height:27px}
+.cl-made{font-weight:700;color:#14213d;margin-top:12px}
+
 
 .acc .aitem.open .aplus{transform:rotate(45deg)}
 .aplus{transition:.25s}
@@ -143,6 +152,7 @@ window.setCur=function(x){try{localStorage.setItem('vero_cur',x)}catch(e){}locat
         <div class="aitem open"><button class="ahead" type="button">Description <span class="aplus">+</span></button><div class="abody" id="accDesc"></div></div>
         <div class="aitem"><button class="ahead" type="button">Delivery Details <span class="aplus">+</span></button><div class="abody">We deliver worldwide — to Pakistan and to every other country. Orders are dispatched within 2–4 working days after confirmation on WhatsApp. Delivery charges and delivery time for your country are confirmed at order confirmation. Cash on Delivery is available within Pakistan — pay when your order arrives. International orders are prepaid (bank transfer / JazzCash); please share the payment screenshot on WhatsApp.</div></div>
         <div class="aitem"><button class="ahead" type="button">Returns &amp; Exchange <span class="aplus">+</span></button><div class="abody">Size exchange is possible within 7 days — the item must be unused, with its tags on and the packaging intact. If a wrong or defective item arrives, we send a replacement completely free. For an exchange, message us on WhatsApp with your order reference.</div></div>
+        <div class="aitem"><button class="ahead" type="button">Fabric &amp; Care <span class="aplus">+</span></button><div class="abody"><div class="carelabel"><div class="cl-brand">VÉRO</div><div class="cl-line">Style: <span id="careStyle">VRO-MEN-001</span> — Denim Wear</div><div class="cl-line" id="careComp">98% Cotton · 2% Lycra</div><div class="cl-care"><span>Machine Wash Cold (30°C)</span><span>Wash Inside Out With Similar Colors</span><span>Do Not Bleach</span><span>Do Not Tumble Dry</span><span>Warm Iron On Reverse</span><span>Do Not Dry Clean</span></div><div class="cl-syms"><svg viewBox="0 0 48 48" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h38l-3.5 24h-31z"/><path d="M5 25c4-4.5 8 0 12 0s8-4.5 12 0 8 4.5 12 0" stroke-width="2"/><text x="24" y="38" text-anchor="middle" font-size="10.5" fill="#222" stroke="none" font-family="Arial" font-weight="bold">30°</text></svg><svg viewBox="0 0 48 48" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round"><path d="M15 3v9M20.5 2v10M26 3v9M31.5 5v7" stroke-width="2.6"/><path d="M15 12c0 6 4 9.5 9.5 9.5S34 18 34 12"/><path d="M4 26h40l-3.5 17h-33z"/><path d="M4 32c4-4 8 0 12 0s8-4 12 0 8 4 12 0" stroke-width="2"/></svg><svg viewBox="0 0 48 48" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round"><path d="M24 7l17 30H7z"/><path d="M11 11l26 26M37 11L11 37" stroke-width="2.2"/></svg><svg viewBox="0 0 48 48" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round"><rect x="8" y="8" width="32" height="32"/><circle cx="24" cy="24" r="8.5"/><path d="M10 10l28 28M38 10L10 38" stroke-width="2.2"/></svg><svg viewBox="0 0 48 48" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 36h36v-5c0-8-7-13-15-13H15c-5 0-9 3-9 8z"/><path d="M13 18c2-4 6-6 11-6h13" stroke-width="2.2"/><circle cx="19" cy="29" r="1.9" fill="#222" stroke="none"/><circle cx="27" cy="29" r="1.9" fill="#222" stroke="none"/></svg><svg viewBox="0 0 48 48" fill="none" stroke="#222" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="24" r="15"/><path d="M14 14l20 20M34 14L14 34" stroke-width="2.2"/></svg></div><div class="cl-line cl-made">Made in Pakistan</div></div></div></div>
         </div>
       </div>
     </div>
@@ -188,7 +198,7 @@ function refresh(){
   img.style.transform=zoomOn?'scale(1.9)':'';
   document.getElementById('washName').textContent=selWash;
   document.getElementById('sizeName').textContent=selSize;
-  document.getElementById('pSku').textContent=sku();
+  document.getElementById('pSku').textContent=sku();var cs=document.getElementById('careStyle');if(cs)cs.textContent='VRO-'+CAT3+'-'+('00'+(IDX[slug]||1)).slice(-3);var cc=document.getElementById('careComp');if(cc)cc.textContent=(slug.indexOf('shirt')>-1)?'100% Cotton':'98% Cotton · 2% Lycra';
   document.querySelectorAll('#thumbRow button').forEach(function(b){b.classList.toggle('on',(b.dataset.wash===selWash&&!zoomOn)||(zoomOn&&b.dataset.zoom==='1'))});
   var fm=document.getElementById('fbtMainVar'); if(fm)fm.textContent=selWash+' / '+selSize;
 }
