@@ -115,6 +115,7 @@ document.querySelectorAll('input[name="pay"]').forEach(function(r){r.addEventLis
 function zipName(c){return c==='United States'?'ZIP Code':(c==='United Kingdom'?'Postcode':'Postal Code')}
 function updZip(){var c=document.getElementById('fCountry').value;document.getElementById('zipLabel').textContent=zipName(c)+' *';document.getElementById('fZip').placeholder=c==='United States'?'e.g. 90210':(c==='United Kingdom'?'e.g. SW1A 1AA':'e.g. 54000')}
 document.getElementById('fCountry').addEventListener('change',updZip);updZip();
+try{var TZMAP={'Asia/Karachi':'Pakistan','Europe/London':'United Kingdom','Europe/Berlin':'Germany','Europe/Paris':'France','Europe/Madrid':'Spain','Europe/Rome':'Italy','Europe/Amsterdam':'Netherlands','America/Toronto':'Canada','Asia/Dubai':'United Arab Emirates','Asia/Riyadh':'Saudi Arabia','Asia/Kolkata':'India','Asia/Dhaka':'Bangladesh','Australia/Sydney':'Australia','Australia/Perth':'Australia'};var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';var cc=TZMAP[tz]||(/America\//.test(tz)?'United States':(/^Europe\//.test(tz)?'United Kingdom':null));var sel=document.getElementById('fCountry');if(cc&&[].some.call(sel.options,function(o){return o.value===cc})){sel.value=cc;updZip()}}catch(e){}
 document.getElementById('coForm').addEventListener('submit',function(ev){
   ev.preventDefault();
   if(!cart.length){alert('Your bag is empty — add some products first.');return}
