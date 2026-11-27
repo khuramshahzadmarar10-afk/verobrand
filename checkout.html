@@ -42,9 +42,19 @@ textarea{resize:vertical;min-height:64px}
 .empty{color:#6f6f6f;text-align:center;padding:26px 0}
 .ft{background:#0a0a0a;color:#9a9a9a;text-align:center;padding:20px;font-size:.82rem}
 </style>
+<style>.cur-t{display:inline-flex;border:1.5px solid #d8d8d8;border-radius:16px;overflow:hidden;vertical-align:middle}.cur-t button{border:0;background:#fff;padding:5px 11px;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer;color:#555}.cur-t button.on{background:#0a0a0a;color:#fff}</style>
+<script>
+window.VERO_RATE=280;
+(function(){var c=null;try{c=localStorage.getItem('vero_cur')}catch(e){}
+if(!c){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+c=(tz==='Asia/Karachi')?'PKR':'USD'}
+window.VERO_CUR=c;
+window.fmt=function(n){if(window.VERO_CUR==='USD'){return '$'+(n/window.VERO_RATE).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}return 'Rs. '+n.toLocaleString('en-PK')};
+window.setCur=function(x){try{localStorage.setItem('vero_cur',x)}catch(e){}location.reload()}})();
+</script>
 </head>
 <body>
-<div class="hd"><span class="nm">VÉRO</span><a href="index">← CONTINUE SHOPPING</a></div>
+<div class="hd"><span class="nm">VÉRO</span><span class="cur-t"><button type="button" data-cur="PKR">PKR</button><button type="button" data-cur="USD">USD</button></span> <a href="index">← CONTINUE SHOPPING</a></div>
 <div class="wrap">
 <h1>Checkout</h1>
 <div class="grid">
@@ -67,13 +77,13 @@ textarea{resize:vertical;min-height:64px}
     <label for="fNote">Order notes (optional)</label>
     <input id="fNote" placeholder="Anything we should know?">
     <h2 style="margin-top:24px">Payment Method</h2>
-    <label class="pay"><input type="radio" name="pay" value="Cash on Delivery" checked><span><b>Cash on Delivery</b><span>Payment delivery ke waqt — cash mein.</span></span></label>
+    <label class="pay"><input type="radio" name="pay" value="Cash on Delivery" checked><span><b>Cash on Delivery</b><span>Pay in cash when your order arrives.</span></span></label>
     <label class="pay"><input type="radio" name="pay" value="Bank Transfer — Meezan Bank"><span><b>Bank Transfer — Meezan Bank</b><span>MUHAMMAD AFZAL · A/C 02480104245212 · IBAN PK49MEZN0002480104245212</span></span></label>
     <label class="pay"><input type="radio" name="pay" value="JazzCash"><span><b>JazzCash</b><span>0306 9878143 — Muhammad Afzal</span></span></label>
     <div id="payDetail" style="border:1px dashed #c9a227;background:#fffdf4;border-radius:8px;padding:13px 15px;margin-top:12px;font-size:.86rem;line-height:1.55"></div>
     <button class="btn" type="submit">Place Order on WhatsApp</button>
-    <p class="note">Order abhi WhatsApp par confirm hota hai — payment details aur delivery charges wahi final honge. Online payment gateway official launch (apne domain) ke sath live hoga.</p>
-    <div class="ok" id="okBox"><b>Shukriya! Aap ka order tayyar hai.</b><p style="margin-top:6px;font-size:.9rem">WhatsApp khul gaya hoga — wahan Send dabate hi order hamare paas pohanch jaye ga. Agar WhatsApp na khula ho to hamein is number par message kar dein: <b>0306 9878143</b>.</p><p style="margin-top:6px;font-size:.9rem" id="okRef"></p></div>
+    <p class="note">Your order is confirmed on WhatsApp for now — payment details and delivery charges are finalised there. The online payment gateway goes live at the official launch, with our own domain.</p>
+    <div class="ok" id="okBox"><b>Thank you! Your order is ready.</b><p style="margin-top:6px;font-size:.9rem">WhatsApp should have opened — just press Send there and your order reaches us. If WhatsApp did not open, message us on this number: <b>0306 9878143</b>.</p><p style="margin-top:6px;font-size:.9rem" id="okRef"></p></div>
   </form>
   <div class="card sum">
     <h2>Order Summary</h2>
@@ -81,7 +91,7 @@ textarea{resize:vertical;min-height:64px}
     <div class="trow"><span>Subtotal</span><span id="sumSub">Rs. 0</span></div>
     <div class="trow"><span>Delivery</span><span>Confirm on WhatsApp</span></div>
     <div class="trow grand"><span>Total</span><span id="sumTotal">Rs. 0</span></div>
-    <p class="note">Prices launch samples hain — final price order confirmation par.</p>
+    <p class="note">Prices are launch samples — the final price is confirmed with your order.</p>
   </div>
 </div>
 </div>
@@ -90,16 +100,16 @@ textarea{resize:vertical;min-height:64px}
 (function(){
 var KEY='vero_cart_v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
-function money(n){return 'Rs. '+n.toLocaleString('en-PK')}
+function money(n){return window.fmt?window.fmt(n):'Rs. '+n.toLocaleString('en-PK')}
 var cart=load(),box=document.getElementById('sumItems'),total=0;
-if(!cart.length){box.innerHTML='<div class="empty">Aap ka bag khaali hai.<br><a href="index" style="color:#2f7fb8;font-weight:600">Store se products add karein</a></div>'}
+if(!cart.length){box.innerHTML='<div class="empty">Your bag is empty.<br><a href="index" style="color:#2f7fb8;font-weight:600">Add products from the store</a></div>'}
 else{cart.forEach(function(it){total+=it.price*it.qty;var d=document.createElement('div');d.className='sitem';d.innerHTML='<img src="'+it.img+'" alt=""><div><div class="n">'+it.name+'</div><div class="s">Size: '+it.size+' · Qty: '+it.qty+'</div></div><div class="p">'+money(it.price*it.qty)+'</div>';box.appendChild(d)})}
 document.getElementById('sumSub').textContent=money(total);
 document.getElementById('sumTotal').textContent=money(total);
 var PAYD={
-'Cash on Delivery':'<b>Cash on Delivery:</b> Aap ko abhi kuch pay nahi karna — payment apne order ki <b>delivery ke waqt cash</b> mein dein. Delivery charges WhatsApp par confirm honge. Order confirm karne ke liye neeche wala button dabayein — tafseel WhatsApp par jayegi.',
-'Bank Transfer — Meezan Bank':'<b>Meezan Bank Transfer:</b><br>Account Title: MUHAMMAD AFZAL<br>Account No: 02480104245212<br>IBAN: PK49MEZN0002480104245212<br>Payment ke baad <b>screenshot WhatsApp (0306 9878143)</b> par bhej dein — order usi waqt confirm ho jaye ga.',
-'JazzCash':'<b>JazzCash:</b> Number <b>0306 9878143</b> (Muhammad Afzal) par payment bhejein. Payment ke baad <b>screenshot WhatsApp</b> par bhej dein — order usi waqt confirm ho jaye ga.'};
+'Cash on Delivery':'<b>Cash on Delivery:</b> You pay nothing now — pay in <b>cash when your order is delivered</b>. Delivery charges are confirmed on WhatsApp. Press the button below to confirm your order — the details open in WhatsApp.',
+'Bank Transfer — Meezan Bank':'<b>Meezan Bank Transfer:</b><br>Account Title: MUHAMMAD AFZAL<br>Account No: 02480104245212<br>IBAN: PK49MEZN0002480104245212<br>After payment, send the <b>screenshot on WhatsApp (0306 9878143)</b> — your order is confirmed right away.',
+'JazzCash':'<b>JazzCash:</b> Send payment to <b>0306 9878143</b> (Muhammad Afzal). After payment, send the <b>screenshot on WhatsApp</b> — your order is confirmed right away.'};
 function showPay(){var v=document.querySelector('input[name="pay"]:checked').value;document.getElementById('payDetail').innerHTML=PAYD[v]||''}
 document.querySelectorAll('input[name="pay"]').forEach(function(r){r.addEventListener('change',showPay)});showPay();
 function zipName(c){return c==='United States'?'ZIP Code':(c==='United Kingdom'?'Postcode':'Postal Code')}
@@ -107,10 +117,10 @@ function updZip(){var c=document.getElementById('fCountry').value;document.getEl
 document.getElementById('fCountry').addEventListener('change',updZip);updZip();
 document.getElementById('coForm').addEventListener('submit',function(ev){
   ev.preventDefault();
-  if(!cart.length){alert('Bag khaali hai — pehle products add karein.');return}
+  if(!cart.length){alert('Your bag is empty — add some products first.');return}
   var name=document.getElementById('fName').value.trim(),phone=document.getElementById('fPhone').value.trim(),email=document.getElementById('fEmail').value.trim(),addr=document.getElementById('fAddr').value.trim(),city=document.getElementById('fCity').value.trim(),country=document.getElementById('fCountry').value,zip=document.getElementById('fZip').value.trim(),note=document.getElementById('fNote').value.trim();
-  if(!zip){alert(zipName(country)+' lazmi likhein — baghair is ke order aage nahi barhe ga.');document.getElementById('fZip').focus();return}
-  if(!country){alert('Country / Region select karein.');return}
+  if(!zip){alert(zipName(country)+' is required — your order cannot proceed without it.');document.getElementById('fZip').focus();return}
+  if(!country){alert('Please select your Country / Region.');return}
   var pay=document.querySelector('input[name="pay"]:checked').value;
   var ref='VRO-'+Date.now().toString().slice(-6);
   var lines=['New Order — VÉRO ('+ref+')','--------------------------'];
@@ -120,7 +130,7 @@ document.getElementById('coForm').addEventListener('submit',function(ev){
   lines.push('Address: '+addr+', '+city+', '+country, zipName(country)+': '+zip, 'Payment: '+pay);
   if(note)lines.push('Notes: '+note);
   var url='https://wa.me/923069878143?text='+encodeURIComponent(lines.join('\n'));
-  document.getElementById('okRef').textContent='Order reference: '+ref+' — payment se pehle ye reference WhatsApp par confirm kar lein.';
+  document.getElementById('okRef').textContent='Order reference: '+ref+' — please confirm this reference on WhatsApp before paying.';
   document.getElementById('okBox').style.display='block';
   window.open(url,'_blank');
 });
@@ -129,5 +139,6 @@ document.getElementById('coForm').addEventListener('submit',function(ev){
 <style>.ck-bar{position:fixed;left:12px;right:12px;bottom:12px;background:#0a0a0a;color:#eee;border-radius:10px;padding:14px 16px;display:none;z-index:200;box-shadow:0 12px 32px rgba(0,0,0,.35);font-size:.82rem;line-height:1.45;font-family:'Archivo',system-ui,sans-serif}.ck-bar.show{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.ck-bar p{flex:1;min-width:220px}.ck-bar button{border:0;border-radius:20px;padding:8px 18px;font-weight:700;cursor:pointer;font-size:.8rem}.ck-ok{background:#c99700;color:#111}.ck-no{background:transparent;color:#ccc;border:1px solid #555}</style>
 <div class="ck-bar" id="ckBar" role="dialog" aria-label="Cookie consent"><p>We use cookies to improve your experience and analyse our traffic. By clicking Accept, you consent to our use of cookies.</p><button class="ck-ok" id="ckOk" type="button">Accept</button><button class="ck-no" id="ckNo" type="button">Decline</button></div>
 <script>(function(){try{var k='vero_cookie_consent',v=localStorage.getItem(k),b=document.getElementById('ckBar');if(!v){b.classList.add('show')}function set(x){try{localStorage.setItem(k,x)}catch(e){}b.classList.remove('show')}document.getElementById('ckOk').addEventListener('click',function(){set('accepted')});document.getElementById('ckNo').addEventListener('click',function(){set('declined')})}catch(e){}})();</script>
+<script>(function(){var c=window.VERO_CUR||'PKR';document.querySelectorAll('.cur-t button').forEach(function(b){if(b.dataset.cur===c)b.classList.add('on');b.addEventListener('click',function(){if(b.dataset.cur!==c)window.setCur(b.dataset.cur)})})})();</script>
 </body>
 </html>

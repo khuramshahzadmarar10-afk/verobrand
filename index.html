@@ -294,6 +294,16 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 <style>.pcard .p-stars,.pcard .bundle,.pcard .p-sizes,.pcard .p-size-sel{display:none!important}</style>
+<style>.cur-t{display:inline-flex;border:1.5px solid #d8d8d8;border-radius:16px;overflow:hidden;vertical-align:middle}.cur-t button{border:0;background:#fff;padding:5px 11px;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer;color:#555}.cur-t button.on{background:#0a0a0a;color:#fff}</style>
+<script>
+window.VERO_RATE=280;
+(function(){var c=null;try{c=localStorage.getItem('vero_cur')}catch(e){}
+if(!c){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+c=(tz==='Asia/Karachi')?'PKR':'USD'}
+window.VERO_CUR=c;
+window.fmt=function(n){if(window.VERO_CUR==='USD'){return '$'+(n/window.VERO_RATE).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}return 'Rs. '+n.toLocaleString('en-PK')};
+window.setCur=function(x){try{localStorage.setItem('vero_cur',x)}catch(e){}location.reload()}})();
+</script>
 </head>
 <body id="top">
 <div class="cart-ov" id="cartOv"></div>
@@ -302,11 +312,11 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
   <div class="cart-items" id="cartItems"></div>
   <div class="cart-ft" id="cartFt">
     <div class="row"><span>Subtotal</span><span id="cartTotal">Rs. 0</span></div>
-    <p class="note">Delivery charges checkout par confirm honge. Payment: Meezan Bank transfer ya JazzCash.</p>
+    <p class="note">Delivery charges are confirmed at checkout. Payment: Meezan Bank transfer or JazzCash.</p>
     <a class="co-btn" href="checkout">Proceed to Checkout</a>
   </div>
 </aside>
-<div class="toast" id="toast">Bag mein add ho gaya</div>
+<div class="toast" id="toast">Added to your bag</div>
 
 
 <div class="topbar"><span id="topMsg">New denim collection — live now</span></div>
@@ -323,7 +333,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
       <span><span class="lname">VÉRO</span></span>
     </a>
     <div class="h-right">
-        <a class="login-link" href="login">Login</a>
+        <span class="cur-t"><button type="button" data-cur="PKR">PKR</button><button type="button" data-cur="USD">USD</button></span> <a class="login-link" href="login">Login</a>
       <button class="icon-btn" aria-label="Search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
       </button>
@@ -434,7 +444,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
 </style>
 <div class="ftoolbar"><button class="fopen" id="fOpen" type="button">☰ Filters<span class="fbadge" id="fBadge" style="display:none"></span></button><span class="fcount" id="fCount"></span></div>
 <div class="fchips" id="fChips"></div>
-<p class="fempty" id="fEmpty">Is filter par koi product nahi mila — filters clear karke dobara dekhein.</p>
+<p class="fempty" id="fEmpty">No products match these filters — clear the filters to see everything.</p>
 <div class="fscrim" id="fScrim"></div>
 <aside class="fdrawer" id="fDrawer" aria-label="Filters">
   <div class="fd-head"><b>Filters <span id="fdCount"></span></b><span><button class="clr" id="fClear" type="button">Clear all</button><button class="x" id="fClose" type="button">×</button></span></div>
@@ -725,7 +735,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
 <section class="block" id="shirts">
   <div class="wrap">
     <div class="sec-head"><h2 class="sec-title left rv">Denim Shirts</h2><a class="view-all" href="#contact">View All →</a></div>
-    <p class="sec-sub rv" style="text-align:left">Button-front denim shirts — wohi export-level kapra, wohi ek grade.</p>
+    <p class="sec-sub rv" style="text-align:left">Button-front denim shirts — the same export-level fabric, the same single grade.</p>
     <div class="pgrid">
     <article class="pcard rv" data-slug="mens-denim-shirt-dark" data-cat="Shirts" data-wash="Dark" data-price="1299" data-sizes="S,M,L,XL">
       <div class="p-photo">
@@ -834,14 +844,14 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
 <section class="block" id="payinfo" style="background:var(--soft)">
   <div class="wrap">
     <h2 class="sec-title rv">Contact &amp; Payment</h2>
-    <p class="sec-sub rv">Order cart se karein ya WhatsApp par — payment Meezan Bank ya JazzCash se. Online payment gateway official launch par live hoga.</p>
+    <p class="sec-sub rv">Order from the cart or on WhatsApp — payment by Meezan Bank or JazzCash. The online payment gateway goes live at the official launch.</p>
     <div class="sgrid" style="text-align:left">
       <div class="scard rv"><h3>Order on WhatsApp</h3>
-        <p style="font-size:.92rem;margin-bottom:12px">Apni pasand ke product ka naam aur size bhejen — order wahi confirm ho jaye ga.</p>
+        <p style="font-size:.92rem;margin-bottom:12px">Send us the name and size of the product you like — your order is confirmed right there on chat.</p>
         <a class="wa-btn" style="margin-top:0" href="https://wa.me/923069878143" target="_blank" rel="noopener">WhatsApp: 0306 9878143</a>
       </div>
       <div class="scard rv"><h3>Email</h3>
-        <p style="font-size:.92rem">Bulk orders, wholesale aur export enquiries ke liye:<br><a href="mailto:verobrand007@gmail.com" style="color:#2f7fb8;font-weight:600">verobrand007@gmail.com</a></p>
+        <p style="font-size:.92rem">For bulk orders, wholesale and export enquiries:<br><a href="mailto:verobrand007@gmail.com" style="color:#2f7fb8;font-weight:600">verobrand007@gmail.com</a></p>
       </div>
       <div class="scard rv"><h3>Payment Info</h3>
         <table>
@@ -860,7 +870,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
 
 <section class="block wrap" id="recentSec" style="display:none">
   <div class="sec-head"><h2 class="sec-title left">Recently Viewed</h2></div>
-  <p class="sec-sub" style="text-align:left">Jo products aap ne abhi dekhe</p>
+  <p class="sec-sub" style="text-align:left">Products you have viewed</p>
   <div class="pgrid" id="recentGrid"></div>
 </section>
 <footer id="contact">
@@ -903,7 +913,7 @@ document.getElementById('closeBtn').addEventListener('click',function(){openMenu
 overlay.addEventListener('click',function(){openMenu(false)});
 drawer.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){openMenu(false)})});
 
-var msgs=['New denim collection — live now','Order aur maloomat ke liye WhatsApp: 0306 9878143','Export-level denim · Men — Women — Kids'],mi=0,tm=document.getElementById('topMsg');
+var msgs=['New denim collection — live now','Order or ask anything on WhatsApp: 0306 9878143','Export-level denim · Men — Women — Kids'],mi=0,tm=document.getElementById('topMsg');
 setInterval(function(){tm.style.opacity=0;setTimeout(function(){mi=(mi+1)%msgs.length;tm.textContent=msgs[mi];tm.style.opacity=1},480)},4200);
 addEventListener('scroll',function(){document.querySelector('header.site').classList.toggle('scrolled',scrollY>8)},{passive:true});
 if('IntersectionObserver' in window){
@@ -920,7 +930,7 @@ if('IntersectionObserver' in window){
 var KEY='vero_cart_v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
 function save(c){try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}}
-function money(n){return 'Rs. '+n.toLocaleString('en-PK')}
+function money(n){return window.fmt?window.fmt(n):'Rs. '+n.toLocaleString('en-PK')}
 function sizesOf(card){var el=card.querySelector('.p-sizes');if(!el)return[];var t=el.textContent.replace(/Ages|Waist/gi,'').split('·').map(function(x){return x.trim()}).filter(Boolean);return t}
 function priceOf(card){var el=card.querySelector('.p-price');if(!el)return 0;var m=el.textContent.replace(/,/g,'').match(/([0-9]+(?:\.[0-9]+)?)/);return m?Math.round(parseFloat(m[1])):0}
 var cart=load();
@@ -931,10 +941,10 @@ document.querySelectorAll('.pcard').forEach(function(card){
   if(sizes.length){sel=document.createElement('select');sel.className='p-size-sel';sel.setAttribute('aria-label','Select size');sizes.forEach(function(z){var o=document.createElement('option');o.value=z;o.textContent='Size: '+z;sel.appendChild(o)});var info=card.querySelector('.p-info')||card;info.appendChild(sel)}
   var photo=card.querySelector('.p-photo');
   if(photo){var btn=document.createElement('button');btn.className='bag-btn';btn.setAttribute('aria-label','Add to bag');btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>';photo.appendChild(btn);
-  btn.addEventListener('click',function(){var name=(card.querySelector('.p-name')||{}).textContent||'VÉRO Jeans';name=name.trim();var size=sel?sel.value:(sizes[0]||'Standard');var price=priceOf(card);var img='';var im=card.querySelector('.p-photo img');if(im)img=im.getAttribute('src');var found=null;for(var i=0;i<cart.length;i++){if(cart[i].name===name&&cart[i].size===size){found=cart[i];break}}if(found)found.qty++;else cart.push({name:name,size:size,price:price,qty:1,img:img});save(cart);updateCount();toast('Bag mein add ho gaya — '+name)})}
+  btn.addEventListener('click',function(){var name=(card.querySelector('.p-name')||{}).textContent||'VÉRO Jeans';name=name.trim();var size=sel?sel.value:(sizes[0]||'Standard');var price=priceOf(card);var img='';var im=card.querySelector('.p-photo img');if(im)img=im.getAttribute('src');var found=null;for(var i=0;i<cart.length;i++){if(cart[i].name===name&&cart[i].size===size){found=cart[i];break}}if(found)found.qty++;else cart.push({name:name,size:size,price:price,qty:1,img:img});save(cart);updateCount();toast('Added to your bag — '+name)})}
 });
 function updateCount(){var n=0;cart.forEach(function(i){n+=i.qty});var c=document.getElementById('bagCount');if(c)c.textContent=n}
-function render(){var box=document.getElementById('cartItems');var ft=document.getElementById('cartFt');if(!box)return;if(!cart.length){box.innerHTML='<div class="cart-empty">Aap ka bag khaali hai.<br>Products se Add karein.</div>';ft.style.display='none'}else{ft.style.display='';box.innerHTML='';var total=0;cart.forEach(function(it,idx){total+=it.price*it.qty;var d=document.createElement('div');d.className='citem';d.innerHTML='<img src="'+it.img+'" alt=""><div><div class="cn">'+it.name+'</div><div class="cs">Size: '+it.size+'</div><div class="cp">'+money(it.price*it.qty)+'</div><span class="qty"><button data-a="-" data-i="'+idx+'">−</button><span>'+it.qty+'</span><button data-a="+" data-i="'+idx+'">+</button></span></div><button class="crm" data-r="'+idx+'">Remove</button>';box.appendChild(d)});document.getElementById('cartTotal').textContent=money(total);box.querySelectorAll('[data-a]').forEach(function(q){q.addEventListener('click',function(){var i=+q.getAttribute('data-i');if(q.getAttribute('data-a')==='+' )cart[i].qty++;else{cart[i].qty--;if(cart[i].qty<1)cart.splice(i,1)}save(cart);updateCount();render()})});box.querySelectorAll('[data-r]').forEach(function(q){q.addEventListener('click',function(){cart.splice(+q.getAttribute('data-r'),1);save(cart);updateCount();render()})})}updateCount()}
+function render(){var box=document.getElementById('cartItems');var ft=document.getElementById('cartFt');if(!box)return;if(!cart.length){box.innerHTML='<div class="cart-empty">Your bag is empty.<br>Add products from the store.</div>';ft.style.display='none'}else{ft.style.display='';box.innerHTML='';var total=0;cart.forEach(function(it,idx){total+=it.price*it.qty;var d=document.createElement('div');d.className='citem';d.innerHTML='<img src="'+it.img+'" alt=""><div><div class="cn">'+it.name+'</div><div class="cs">Size: '+it.size+'</div><div class="cp">'+money(it.price*it.qty)+'</div><span class="qty"><button data-a="-" data-i="'+idx+'">−</button><span>'+it.qty+'</span><button data-a="+" data-i="'+idx+'">+</button></span></div><button class="crm" data-r="'+idx+'">Remove</button>';box.appendChild(d)});document.getElementById('cartTotal').textContent=money(total);box.querySelectorAll('[data-a]').forEach(function(q){q.addEventListener('click',function(){var i=+q.getAttribute('data-i');if(q.getAttribute('data-a')==='+' )cart[i].qty++;else{cart[i].qty--;if(cart[i].qty<1)cart.splice(i,1)}save(cart);updateCount();render()})});box.querySelectorAll('[data-r]').forEach(function(q){q.addEventListener('click',function(){cart.splice(+q.getAttribute('data-r'),1);save(cart);updateCount();render()})})}updateCount()}
 function openCart(o){document.getElementById('cartDrawer').classList.toggle('on',o);document.getElementById('cartOv').classList.toggle('on',o)}
 var cc=document.getElementById('cartClose');if(cc)cc.addEventListener('click',function(){openCart(false)});
 var ov=document.getElementById('cartOv');if(ov)ov.addEventListener('click',function(){openCart(false)});
@@ -1022,5 +1032,7 @@ try{
 }catch(e){}
 })();
 </script>
+<script>(function(){var c=window.VERO_CUR||'PKR';document.querySelectorAll('.cur-t button').forEach(function(b){if(b.dataset.cur===c)b.classList.add('on');b.addEventListener('click',function(){if(b.dataset.cur!==c)window.setCur(b.dataset.cur)})})})();</script>
+<script>(function(){document.querySelectorAll('.pcard').forEach(function(card){var b=card.querySelector('.p-price b'),st=card.querySelector('.p-price s');if(!b)return;var p=parseInt(card.dataset.price||'0',10);if(!card.dataset.was&&st){var m=st.textContent.replace(/[^0-9]/g,'');if(m)card.dataset.was=m}if(window.fmt){b.textContent=window.fmt(p);if(st&&card.dataset.was)st.textContent=window.fmt(parseInt(card.dataset.was,10))}})})();</script>
 </body>
 </html>

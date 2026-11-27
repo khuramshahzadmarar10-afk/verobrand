@@ -92,9 +92,19 @@ h1{font-size:clamp(1.4rem,3.4vw,2rem);font-weight:900;line-height:1.2;margin-top
 .modal .x{float:right;background:none;border:0;font-size:1.3rem;cursor:pointer}
 .ft{background:#0a0a0a;color:#9a9a9a;text-align:center;padding:20px;font-size:.82rem;margin-top:10px}
 </style>
+<style>.cur-t{display:inline-flex;border:1.5px solid #d8d8d8;border-radius:16px;overflow:hidden;vertical-align:middle}.cur-t button{border:0;background:#fff;padding:5px 11px;font:inherit;font-size:.74rem;font-weight:700;cursor:pointer;color:#555}.cur-t button.on{background:#0a0a0a;color:#fff}</style>
+<script>
+window.VERO_RATE=280;
+(function(){var c=null;try{c=localStorage.getItem('vero_cur')}catch(e){}
+if(!c){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+c=(tz==='Asia/Karachi')?'PKR':'USD'}
+window.VERO_CUR=c;
+window.fmt=function(n){if(window.VERO_CUR==='USD'){return '$'+(n/window.VERO_RATE).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}return 'Rs. '+n.toLocaleString('en-PK')};
+window.setCur=function(x){try{localStorage.setItem('vero_cur',x)}catch(e){}location.reload()}})();
+</script>
 </head>
 <body>
-<div class="hd"><span class="nm">VÉRO</span><span><a href="index">← STORE</a> &nbsp;·&nbsp; <a href="checkout">BAG / CHECKOUT (<span id="hdCount">0</span>)</a></span></div>
+<div class="hd"><span class="nm">VÉRO</span><span><span class="cur-t"><button type="button" data-cur="PKR">PKR</button><button type="button" data-cur="USD">USD</button></span> <a href="index">← STORE</a> &nbsp;·&nbsp; <a href="checkout">BAG / CHECKOUT (<span id="hdCount">0</span>)</a></span></div>
 <div class="wrap">
   <p class="crumb"><a href="index">Home</a> / <span id="crumbCat">Denim</span> / <span id="crumbName">Product</span></p>
   <div class="grid">
@@ -130,8 +140,8 @@ h1{font-size:clamp(1.4rem,3.4vw,2rem);font-weight:900;line-height:1.2;margin-top
       <p class="gnote">Please look at the size guide before completing your order, as sizes vary from style to style.</p>
       <div class="acc" id="accBox">
         <div class="aitem open"><button class="ahead" type="button">Description <span class="aplus">+</span></button><div class="abody" id="accDesc"></div></div>
-        <div class="aitem"><button class="ahead" type="button">Delivery Details <span class="aplus">+</span></button><div class="abody">Hum puri duniya mein delivery karte hain — Pakistan ho ya koi bhi aur mulk. Order WhatsApp par confirm hone ke baad dispatch 2–4 working days mein hota hai. Delivery charges aur time aap ke mulk ke hisaab se order confirmation par bata diye jate hain. Cash on Delivery ki sahulat Pakistan ke andar hai — payment delivery ke waqt dein. International orders par payment pehle bhejni hoti hai (bank transfer / JazzCash), screenshot WhatsApp par share karein.</div></div>
-        <div class="aitem"><button class="ahead" type="button">Returns &amp; Exchange <span class="aplus">+</span></button><div class="abody">Size exchange 7 din ke andar mumkin hai — product unused ho, tags lage hon aur packing mehfooz ho. Ghalat ya kharab item pohnche to usi item ki replacement bilkul free bheji jati hai. Exchange ke liye WhatsApp (0306 9878143) par order reference ke sath message karein.</div></div>
+        <div class="aitem"><button class="ahead" type="button">Delivery Details <span class="aplus">+</span></button><div class="abody">We deliver worldwide — to Pakistan and to every other country. Orders are dispatched within 2–4 working days after confirmation on WhatsApp. Delivery charges and delivery time for your country are confirmed at order confirmation. Cash on Delivery is available within Pakistan — pay when your order arrives. International orders are prepaid (bank transfer / JazzCash); please share the payment screenshot on WhatsApp.</div></div>
+        <div class="aitem"><button class="ahead" type="button">Returns &amp; Exchange <span class="aplus">+</span></button><div class="abody">Size exchange is possible within 7 days — the item must be unused, with its tags on and the packaging intact. If a wrong or defective item arrives, we send a replacement completely free. For an exchange, message us on WhatsApp (0306 9878143) with your order reference.</div></div>
       </div>
     </div>
   </div>
@@ -140,7 +150,7 @@ h1{font-size:clamp(1.4rem,3.4vw,2rem);font-weight:900;line-height:1.2;margin-top
   <div class="rel" id="recRow" style="display:none"></div>
 </div>
 <div class="modal" id="chartModal"><div class="mbox"><button class="x" id="chartX" type="button">×</button><h3 id="chartTitle">Size Chart</h3><div id="chartBody"></div></div></div>
-<div class="toast" id="toast">Cart mein add ho gaya</div>
+<div class="toast" id="toast">Added to cart</div>
 <div class="ft">© 2026 VÉRO — Fashion For All · <a href="index" style="color:#c9c9c9">Home</a> · <a href="contact" style="color:#c9c9c9">Contact</a> · <a href="policies" style="color:#c9c9c9">Policies</a></div>
 <script>
 var PRODUCTS = {"mens-straight-fit-jeans-dark": {"slug": "mens-straight-fit-jeans-dark", "name": "Men's Straight Fit Jeans \u2014 Dark", "price": 1499, "was": 1999, "sizes": ["32", "34", "36", "37"], "img": "assets/men-dark.webp", "cat": "Men", "reviews": 9, "base": "men", "own": "Dark"}, "womens-straight-fit-jeans-medium": {"slug": "womens-straight-fit-jeans-medium", "name": "Women's Straight Fit Jeans \u2014 Medium", "price": 1399, "was": 1899, "sizes": ["26", "28", "30", "32", "34"], "img": "assets/women-medium.webp", "cat": "Women", "reviews": 12, "base": "women", "own": "Medium"}, "kids-classic-jeans-medium": {"slug": "kids-classic-jeans-medium", "name": "Kids' Classic Jeans \u2014 Medium", "price": 899, "was": 1199, "sizes": ["1\u20132", "3\u20134", "5\u20136", "7\u20138", "9\u201310"], "img": "assets/kids-medium.webp", "cat": "Kids", "reviews": 7, "base": "kids", "own": "Medium"}, "mens-slim-fit-jeans-medium": {"slug": "mens-slim-fit-jeans-medium", "name": "Men's Slim Fit Jeans \u2014 Medium", "price": 1499, "was": 1999, "sizes": ["32", "34", "36", "37"], "img": "assets/men-medium.webp", "cat": "Men", "reviews": 11, "base": "men", "own": "Medium"}, "mens-regular-fit-jeans-light": {"slug": "mens-regular-fit-jeans-light", "name": "Men's Regular Fit Jeans \u2014 Light", "price": 1449, "was": 1949, "sizes": ["32", "34", "36", "37"], "img": "assets/men-light.webp", "cat": "Men", "reviews": 6, "base": "men", "own": "Light"}, "mens-black-wash-jeans": {"slug": "mens-black-wash-jeans", "name": "Men's Black Wash Jeans", "price": 1549, "was": 2049, "sizes": ["32", "34", "36", "37"], "img": "assets/men-black.webp", "cat": "Men", "reviews": 5, "base": "men", "own": "Black"}, "womens-skinny-fit-jeans-dark": {"slug": "womens-skinny-fit-jeans-dark", "name": "Women's Skinny Fit Jeans \u2014 Dark", "price": 1399, "was": 1899, "sizes": ["26", "28", "30", "32", "34"], "img": "assets/women-dark.webp", "cat": "Women", "reviews": 8, "base": "women", "own": "Dark"}, "womens-wide-leg-jeans-light": {"slug": "womens-wide-leg-jeans-light", "name": "Women's Wide Leg Jeans \u2014 Light", "price": 1449, "was": 1949, "sizes": ["26", "28", "30", "32", "34"], "img": "assets/women-light.webp", "cat": "Women", "reviews": 5, "base": "women", "own": "Light"}, "womens-grey-wash-jeans": {"slug": "womens-grey-wash-jeans", "name": "Women's Grey Wash Jeans", "price": 1449, "was": 1949, "sizes": ["26", "28", "30", "32", "34"], "img": "assets/women-grey.webp", "cat": "Women", "reviews": 6, "base": "women", "own": "Grey"}, "kids-play-jeans-light": {"slug": "kids-play-jeans-light", "name": "Kids' Play Jeans \u2014 Light", "price": 849, "was": 1149, "sizes": ["1\u20132", "3\u20134", "5\u20136", "7\u20138", "9\u201310"], "img": "assets/kids-light.webp", "cat": "Kids", "reviews": 6, "base": "kids", "own": "Light"}, "kids-smart-jeans-dark": {"slug": "kids-smart-jeans-dark", "name": "Kids' Smart Jeans \u2014 Dark", "price": 899, "was": 1199, "sizes": ["1\u20132", "3\u20134", "5\u20136", "7\u20138", "9\u201310"], "img": "assets/kids-dark.webp", "cat": "Kids", "reviews": 4, "base": "kids", "own": "Dark"}, "kids-stone-wash-jeans": {"slug": "kids-stone-wash-jeans", "name": "Kids' Stone Wash Jeans", "price": 899, "was": 1199, "sizes": ["1\u20132", "3\u20134", "5\u20136", "7\u20138", "9\u201310"], "img": "assets/kids-stone.webp", "cat": "Kids", "reviews": 5, "base": "kids", "own": "Stone"}, "mens-denim-shirt-dark": {"slug": "mens-denim-shirt-dark", "name": "Men's Denim Shirt \u2014 Dark", "price": 1299, "was": 1699, "sizes": ["S", "M", "L", "XL"], "img": "assets/shirt-men-dark.webp", "cat": "Shirts", "reviews": 8, "base": "shirt-men", "own": "Dark"}, "mens-denim-shirt-medium": {"slug": "mens-denim-shirt-medium", "name": "Men's Denim Shirt \u2014 Medium", "price": 1299, "was": 1699, "sizes": ["S", "M", "L", "XL"], "img": "assets/shirt-men-medium.webp", "cat": "Shirts", "reviews": 6, "base": "shirt-men", "own": "Medium"}, "womens-denim-shirt-light": {"slug": "womens-denim-shirt-light", "name": "Women's Denim Shirt \u2014 Light", "price": 1199, "was": 1599, "sizes": ["S", "M", "L", "XL"], "img": "assets/shirt-women-light.webp", "cat": "Shirts", "reviews": 9, "base": "shirt-women", "own": "Light"}, "womens-denim-shirt-dark": {"slug": "womens-denim-shirt-dark", "name": "Women's Denim Shirt \u2014 Dark", "price": 1199, "was": 1599, "sizes": ["S", "M", "L", "XL"], "img": "assets/shirt-women-dark.webp", "cat": "Shirts", "reviews": 5, "base": "shirt-women", "own": "Dark"}};
@@ -148,7 +158,7 @@ var IDX = {"mens-straight-fit-jeans-dark": 1, "womens-straight-fit-jeans-medium"
 var KEY='vero_cart_v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
 function save(c){try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}}
-function money(n){return 'Rs. '+n.toLocaleString('en-PK')}
+function money(n){return window.fmt?window.fmt(n):'Rs. '+n.toLocaleString('en-PK')}
 function qs(k){var m=location.search.match(new RegExp('[?&]'+k+'=([^&]+)'));return m?decodeURIComponent(m[1]):''}
 var slug=qs('p'); var P=PRODUCTS[slug];
 if(!P){var first=Object.keys(PRODUCTS)[0]; P=PRODUCTS[first]; slug=first}
@@ -192,11 +202,11 @@ document.getElementById('qMinus').addEventListener('click',function(){if(qty>1)q
 document.getElementById('qPlus').addEventListener('click',function(){if(qty<10)qty++;document.getElementById('qVal').textContent=qty});
 var FIT=(P.name.match(/(Straight|Slim|Regular|Skinny|Wide Leg|Classic|Smart|Play)/)||[])[1]||'Classic';
 var descTxt = isShirt
- ? 'Button-front denim shirt — mazboot export-level denim kapra, saaf silai aur wohi ek standard grade jo VÉRO ki har cheez mein milta hai. Roz ke istemal ke liye aaram-deh aur dairpa.'
+ ? 'Button-front denim shirt — strong export-level denim, clean stitching and the same single standard grade you will find in everything VÉRO makes. Comfortable for everyday wear, and built to last.'
  : (P.cat==='Kids'
-   ? 'Bachon ke liye mazboot aur naram denim jeans — khel-kood ki har harkat ke liye aaram-deh fit, mazboot silai aur export-level kapra. Wash ke baad bhi rang aur fit barqarar.'
-   : FIT+' fit denim jeans — export-level kapra, saaf finishing aur wohi ek standard grade. Aaram-deh waist, mazboot pockets aur dairpa stitching ke sath roz ka behtareen saathi.');
-document.getElementById('accDesc').textContent=descTxt+' Fabric: premium denim (cotton blend). Care: thande pani mein alag dhoyein, rang mehfooz rakhne ke liye ulta karke dhoyein.';
+   ? 'Strong yet soft denim jeans for kids — a comfortable fit for every jump and run, sturdy stitching and export-level fabric. The colour and fit stay true, wash after wash.'
+   : FIT+' fit denim jeans — export-level fabric, clean finishing and the same single standard grade. A comfortable waist, strong pockets and durable stitching — an everyday essential.');
+document.getElementById('accDesc').textContent=descTxt+' Fabric: premium denim (cotton blend). Care: wash separately in cold water, inside out, to protect the colour.';
 var CHARTS={
 'Men':'<table><tr><th>Waist (in)</th><th>Waist (cm)</th><th>Length</th></tr><tr><td>32</td><td>81</td><td>Regular</td></tr><tr><td>34</td><td>86</td><td>Regular</td></tr><tr><td>36</td><td>91</td><td>Regular</td></tr><tr><td>37</td><td>94</td><td>Regular</td></tr><tr><td>38</td><td>97</td><td>Regular</td></tr><tr><td>40</td><td>102</td><td>Regular</td></tr><tr><td>44</td><td>112</td><td>Regular</td></tr></table>',
 'Women':'<table><tr><th>Waist (in)</th><th>Waist (cm)</th><th>Fit</th></tr><tr><td>26</td><td>66</td><td>Slim</td></tr><tr><td>28</td><td>71</td><td>Regular</td></tr><tr><td>30</td><td>76</td><td>Regular</td></tr><tr><td>32</td><td>81</td><td>Comfort</td></tr><tr><td>34</td><td>86</td><td>Comfort</td></tr></table>',
@@ -210,7 +220,7 @@ function cartCount(){var n=0;load().forEach(function(i){n+=i.qty});document.getE
 function pushItem(nm,size,price,q,im){var cart=load();var found=null;for(var i=0;i<cart.length;i++){if(cart[i].name===nm&&cart[i].size===size){found=cart[i];break}}if(found)found.qty+=q;else cart.push({name:nm,size:size,price:price,qty:q,img:im});save(cart);cartCount()}
 function addMain(q){pushItem(baseName+' — '+selWash,selSize,P.price,q,variant(selWash))}
 var toastT;function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},2300)}
-document.getElementById('addBtn').addEventListener('click',function(){addMain(qty);toast('Cart mein add ho gaya — '+baseName+' ('+selSize+')')});
+document.getElementById('addBtn').addEventListener('click',function(){addMain(qty);toast('Added to cart — '+baseName+' ('+selSize+')')});
 document.getElementById('buyBtn').addEventListener('click',function(){addMain(qty);location.href='checkout'});
 cartCount();
 /* Frequently bought together */
@@ -232,7 +242,7 @@ fbtTotal();
 document.getElementById('fbtBtn').addEventListener('click',function(){
   addMain(1);
   fbtItems.forEach(function(c){if(c.row.querySelector('.chk').checked){var r=PRODUCTS[c.slug];pushItem(r.name,c.row.querySelector('select').value,r.price,1,r.img)}});
-  toast('Bundle cart mein add ho gaya')});
+  toast('Bundle added to cart')});
 document.querySelectorAll('#accBox .ahead').forEach(function(h){h.addEventListener('click',function(){h.parentElement.classList.toggle('open')})});
 /* Tabs: also like / recently viewed */
 var rel=document.getElementById('relRow');
@@ -244,7 +254,7 @@ try{
   localStorage.setItem('vero_recent',JSON.stringify(rec));
   var rn=0;
   rec.forEach(function(k){if(k===slug||rn>=3)return;var r=PRODUCTS[k];if(!r)return;rn++;var a=document.createElement('a');a.className='rcard';a.href='product?p='+k;a.innerHTML='<img src="'+r.img+'" alt=""><div class="rn">'+r.name+'</div><div class="rp">'+money(r.price)+'</div>';recRow.appendChild(a)});
-  if(!rn)recRow.innerHTML='<p style="color:#888;font-size:.9rem">Abhi koi aur product nahi dekha.</p>';
+  if(!rn)recRow.innerHTML='<p style="color:#888;font-size:.9rem">No other products viewed yet.</p>';
 }catch(e){}
 var tL=document.getElementById('tabLike'),tR=document.getElementById('tabRec');
 tL.addEventListener('click',function(){tL.classList.add('on');tR.classList.remove('on');rel.style.display='';recRow.style.display='none'});
@@ -254,5 +264,6 @@ refresh();
 <style>.ck-bar{position:fixed;left:12px;right:12px;bottom:12px;background:#0a0a0a;color:#eee;border-radius:10px;padding:14px 16px;display:none;z-index:200;box-shadow:0 12px 32px rgba(0,0,0,.35);font-size:.82rem;line-height:1.45;font-family:'Archivo',system-ui,sans-serif}.ck-bar.show{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.ck-bar p{flex:1;min-width:220px}.ck-bar button{border:0;border-radius:20px;padding:8px 18px;font-weight:700;cursor:pointer;font-size:.8rem}.ck-ok{background:#c99700;color:#111}.ck-no{background:transparent;color:#ccc;border:1px solid #555}</style>
 <div class="ck-bar" id="ckBar" role="dialog" aria-label="Cookie consent"><p>We use cookies to improve your experience and analyse our traffic. By clicking Accept, you consent to our use of cookies.</p><button class="ck-ok" id="ckOk" type="button">Accept</button><button class="ck-no" id="ckNo" type="button">Decline</button></div>
 <script>(function(){try{var k='vero_cookie_consent',v=localStorage.getItem(k),b=document.getElementById('ckBar');if(!v){b.classList.add('show')}function set(x){try{localStorage.setItem(k,x)}catch(e){}b.classList.remove('show')}document.getElementById('ckOk').addEventListener('click',function(){set('accepted')});document.getElementById('ckNo').addEventListener('click',function(){set('declined')})}catch(e){}})();</script>
+<script>(function(){var c=window.VERO_CUR||'PKR';document.querySelectorAll('.cur-t button').forEach(function(b){if(b.dataset.cur===c)b.classList.add('on');b.addEventListener('click',function(){if(b.dataset.cur!==c)window.setCur(b.dataset.cur)})})})();</script>
 </body>
 </html>
