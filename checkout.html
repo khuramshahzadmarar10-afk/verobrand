@@ -60,6 +60,10 @@ textarea{resize:vertical;min-height:64px}
     <textarea id="fAddr" required placeholder="House, street, area"></textarea>
     <label for="fCity">City *</label>
     <input id="fCity" required autocomplete="address-level2" placeholder="e.g. Lahore">
+    <label for="fCountry">Country / Region *</label>
+    <select id="fCountry" required autocomplete="country-name"><option value="Pakistan" selected>Pakistan</option><option value="United States">United States</option><option value="United Kingdom">United Kingdom</option><option value="Canada">Canada</option><option value="Australia">Australia</option><option value="United Arab Emirates">United Arab Emirates</option><option value="Saudi Arabia">Saudi Arabia</option><option value="Qatar">Qatar</option><option value="Kuwait">Kuwait</option><option value="Oman">Oman</option><option value="Bahrain">Bahrain</option><option value="Germany">Germany</option><option value="France">France</option><option value="Spain">Spain</option><option value="Italy">Italy</option><option value="Netherlands">Netherlands</option><option value="Ireland">Ireland</option><option value="Switzerland">Switzerland</option><option value="Sweden">Sweden</option><option value="Norway">Norway</option><option value="Denmark">Denmark</option><option value="Belgium">Belgium</option><option value="Austria">Austria</option><option value="Portugal">Portugal</option><option value="Greece">Greece</option><option value="Poland">Poland</option><option value="Turkey">Turkey</option><option value="India">India</option><option value="Bangladesh">Bangladesh</option><option value="Sri Lanka">Sri Lanka</option><option value="Nepal">Nepal</option><option value="China">China</option><option value="Japan">Japan</option><option value="South Korea">South Korea</option><option value="Singapore">Singapore</option><option value="Malaysia">Malaysia</option><option value="Indonesia">Indonesia</option><option value="Thailand">Thailand</option><option value="Vietnam">Vietnam</option><option value="Philippines">Philippines</option><option value="Egypt">Egypt</option><option value="South Africa">South Africa</option><option value="Nigeria">Nigeria</option><option value="Kenya">Kenya</option><option value="Brazil">Brazil</option><option value="Mexico">Mexico</option><option value="Argentina">Argentina</option><option value="New Zealand">New Zealand</option><option value="Russia">Russia</option><option value="Ukraine">Ukraine</option><option value="Other">Other</option></select>
+    <label for="fZip" id="zipLabel">Postal Code *</label>
+    <input id="fZip" required autocomplete="postal-code" placeholder="e.g. 54000">
     <label for="fNote">Order notes (optional)</label>
     <input id="fNote" placeholder="Anything we should know?">
     <h2 style="margin-top:24px">Payment Method</h2>
@@ -98,17 +102,22 @@ var PAYD={
 'JazzCash':'<b>JazzCash:</b> Number <b>0306 9878143</b> (Muhammad Afzal) par payment bhejein. Payment ke baad <b>screenshot WhatsApp</b> par bhej dein — order usi waqt confirm ho jaye ga.'};
 function showPay(){var v=document.querySelector('input[name="pay"]:checked').value;document.getElementById('payDetail').innerHTML=PAYD[v]||''}
 document.querySelectorAll('input[name="pay"]').forEach(function(r){r.addEventListener('change',showPay)});showPay();
+function zipName(c){return c==='United States'?'ZIP Code':(c==='United Kingdom'?'Postcode':'Postal Code')}
+function updZip(){var c=document.getElementById('fCountry').value;document.getElementById('zipLabel').textContent=zipName(c)+' *';document.getElementById('fZip').placeholder=c==='United States'?'e.g. 90210':(c==='United Kingdom'?'e.g. SW1A 1AA':'e.g. 54000')}
+document.getElementById('fCountry').addEventListener('change',updZip);updZip();
 document.getElementById('coForm').addEventListener('submit',function(ev){
   ev.preventDefault();
   if(!cart.length){alert('Bag khaali hai — pehle products add karein.');return}
-  var name=document.getElementById('fName').value.trim(),phone=document.getElementById('fPhone').value.trim(),email=document.getElementById('fEmail').value.trim(),addr=document.getElementById('fAddr').value.trim(),city=document.getElementById('fCity').value.trim(),note=document.getElementById('fNote').value.trim();
+  var name=document.getElementById('fName').value.trim(),phone=document.getElementById('fPhone').value.trim(),email=document.getElementById('fEmail').value.trim(),addr=document.getElementById('fAddr').value.trim(),city=document.getElementById('fCity').value.trim(),country=document.getElementById('fCountry').value,zip=document.getElementById('fZip').value.trim(),note=document.getElementById('fNote').value.trim();
+  if(!zip){alert(zipName(country)+' lazmi likhein — baghair is ke order aage nahi barhe ga.');document.getElementById('fZip').focus();return}
+  if(!country){alert('Country / Region select karein.');return}
   var pay=document.querySelector('input[name="pay"]:checked').value;
   var ref='VRO-'+Date.now().toString().slice(-6);
   var lines=['New Order — VÉRO ('+ref+')','--------------------------'];
   cart.forEach(function(it){lines.push('• '+it.name+' | Size: '+it.size+' | Qty: '+it.qty+' | '+money(it.price*it.qty))});
   lines.push('--------------------------','Total: '+money(total),'','Name: '+name,'Phone: '+phone);
   if(email)lines.push('Email: '+email);
-  lines.push('Address: '+addr+', '+city,'Payment: '+pay);
+  lines.push('Address: '+addr+', '+city+', '+country, zipName(country)+': '+zip, 'Payment: '+pay);
   if(note)lines.push('Notes: '+note);
   var url='https://wa.me/923069878143?text='+encodeURIComponent(lines.join('\n'));
   document.getElementById('okRef').textContent='Order reference: '+ref+' — payment se pehle ye reference WhatsApp par confirm kar lein.';
