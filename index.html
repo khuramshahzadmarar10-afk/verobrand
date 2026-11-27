@@ -1026,7 +1026,7 @@ try{
   var grid=document.getElementById('recentGrid'),sec=document.getElementById('recentSec'),n=0;
   rec.forEach(function(slug){var p=CATALOG[slug];if(!p||n>=4)return;n++;
     var a=document.createElement('a');a.href='product?p='+slug;a.style.cssText='text-decoration:none;color:inherit';
-    a.innerHTML='<img src="'+p.img+'" alt="" style="width:100%;aspect-ratio:4/4.4;object-fit:cover;border-radius:8px"><div style="font-weight:600;font-size:.88rem;margin-top:7px;line-height:1.3">'+p.name+'</div><div style="font-weight:800;font-size:.88rem">Rs. '+p.price.toLocaleString('en-PK')+'</div>';
+    a.innerHTML='<img src="'+p.img+'" alt="" style="width:100%;aspect-ratio:4/4.4;object-fit:cover;border-radius:8px"><div style="font-weight:600;font-size:.88rem;margin-top:7px;line-height:1.3">'+p.name+'</div><div style="font-weight:800;font-size:.88rem">'+window.fmt(p.price)+'</div>';
     grid.appendChild(a)});
   if(n)sec.style.display='';
 }catch(e){}
