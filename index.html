@@ -403,11 +403,36 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
   </div>
 </section>
 
+
+<style>
+.fbar{max-width:1200px;margin:22px auto 4px;padding:16px 18px;background:#fafafa;border:1px solid #e6e6e6;border-radius:10px}
+.fbar h3{font-size:.95rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.fgrid label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#666;display:block;margin-bottom:4px}
+.fgrid select{width:100%;padding:9px;border:1.5px solid #d8d8d8;border-radius:7px;font:inherit;font-size:.85rem;background:#fff}
+.fmeta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:.83rem;color:#555}
+.fmeta button{background:none;border:1px solid #bbb;border-radius:16px;padding:5px 14px;font:inherit;font-size:.78rem;cursor:pointer}
+.fempty{display:none;text-align:center;padding:34px 10px;color:#777;font-size:.95rem}
+</style>
+<div class="fbar" id="shopFilters">
+  <h3>Shop — Filters</h3>
+  <div class="fgrid">
+    <div><label>Sort By</label><select id="fSort"><option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="az">Name: A to Z</option></select></div>
+    <div><label>Availability</label><select id="fAvail"><option value="all">All</option><option value="in">In stock</option><option value="out">Out of stock</option></select></div>
+    <div><label>Category</label><select id="fCat"><option value="all">All Categories</option><option>Men</option><option>Women</option><option>Kids</option><option>Shirts</option></select></div>
+    <div><label>Color / Wash</label><select id="fWash"><option value="all">All Colors</option><option>Light</option><option>Medium</option><option>Dark</option><option>Black</option><option>Grey</option><option>Stone</option></select></div>
+    <div><label>Size</label><select id="fSize"><option value="all">All Sizes</option></select></div>
+    <div><label>Waist</label><select id="fWaist"><option value="all">All Waists</option><option>32</option><option>34</option><option>36</option><option>37</option><option>38</option><option>40</option><option>44</option></select></div>
+    <div><label>Price</label><select id="fPrice"><option value="all">All Prices</option><option value="u1000">Under Rs. 1,000</option><option value="m">Rs. 1,000 – 1,499</option><option value="a1500">Rs. 1,500 &amp; above</option></select></div>
+  </div>
+  <div class="fmeta"><span id="fCount"></span><button type="button" id="fClear">Clear all filters</button></div>
+</div>
+<p class="fempty" id="fEmpty">Is filter par koi product nahi mila — filters clear karke dobara dekhein.</p>
 <section class="block wrap" id="new">
   <div class="sec-head"><h2 class="sec-title left rv">New Arrivals</h2><a class="view-all" href="#contact">View All →</a></div>
   <p class="sec-sub rv" style="text-align:left">The latest denim off the line — export-level finish, one standard grade.</p>
   <div class="pgrid">
-    <article class="pcard rv">
+    <article class="pcard rv" data-slug="mens-straight-fit-jeans-dark" data-cat="Men" data-wash="Dark" data-price="1499" data-sizes="32,34,36,37">
       <div class="p-photo">
         <a href="product?p=mens-straight-fit-jeans-dark"><img src="assets/men.webp" alt="Men's Straight Fit Jeans — Dark" loading="lazy" class=""></a>
         <span class="badge">Save 25%</span>
@@ -421,7 +446,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
         <p class="p-sizes">Waist 32 · 34 · 36 · 37</p>
       </div>
     </article>
-    <article class="pcard rv">
+    <article class="pcard rv" data-slug="womens-straight-fit-jeans-medium" data-cat="Women" data-wash="Medium" data-price="1399" data-sizes="26,28,30,32,34">
       <div class="p-photo">
         <a href="product?p=womens-straight-fit-jeans-medium"><img src="assets/women.webp" alt="Women's Straight Fit Jeans — Medium" loading="lazy" class=""></a>
         <span class="badge">Save 25%</span>
@@ -435,7 +460,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
         <p class="p-sizes">Waist 26 · 28 · 30 · 32 · 34</p>
       </div>
     </article>
-    <article class="pcard rv">
+    <article class="pcard rv" data-slug="kids-classic-jeans-medium" data-cat="Kids" data-wash="Medium" data-price="899" data-sizes="1–2,3–4,5–6,7–8,9–10">
       <div class="p-photo">
         <a href="product?p=kids-classic-jeans-medium"><img src="assets/kids.webp" alt="Kids' Classic Jeans — Medium" loading="lazy" class=""></a>
         <span class="badge">Save 25%</span>
@@ -456,7 +481,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
   <div class="sec-head"><h2 class="sec-title left rv">Men's Denim</h2><a class="view-all" href="#contact">View All →</a></div>
   <p class="sec-sub rv" style="text-align:left">Straight, slim & regular fits on a proper waist grade — graded up and down from one base pattern.</p>
   <div class="pgrid">
-    <article class="pcard rv">
+    <article class="pcard rv" data-slug="mens-straight-fit-jeans-dark" data-cat="Men" data-wash="Dark" data-price="1499" data-sizes="32,34,36,37">
       <div class="p-photo">
         <a href="product?p=mens-straight-fit-jeans-dark"><img src="assets/men.webp" alt="Men's Straight Fit Jeans — Dark" loading="lazy" class=""></a>
         <span class="badge">Save 25%</span>
@@ -470,7 +495,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
         <p class="p-sizes">Waist 32 · 34 · 36 · 37</p>
       </div>
     </article>
-    <article class="pcard rv">
+    <article class="pcard rv" data-slug="mens-slim-fit-jeans-medium" data-cat="Men" data-wash="Medium" data-price="1499" data-sizes="32,34,36,37">
       <div class="p-photo">
         <a href="product?p=mens-slim-fit-jeans-medium"><img src="assets/men.webp" alt="Men's Slim Fit Jeans — Medium" loading="lazy" class="f-mid"></a>
         <span class="badge">Save 25%</span>
@@ -484,7 +509,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
         <p class="p-sizes">Waist 32 · 34 · 36 · 37</p>
       </div>
     </article>
-    <article class="pcard rv">
+    <article class="pcard rv" data-slug="mens-regular-fit-jeans-light" data-cat="Men" data-wash="Light" data-price="1449" data-sizes="32,34,36,37">
       <div class="p-photo">
         <a href="product?p=mens-regular-fit-jeans-light"><img src="assets/men.webp" alt="Men's Regular Fit Jeans — Light" loading="lazy" class="f-light"></a>
         <span class="badge">Save 25%</span>
@@ -498,7 +523,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
         <p class="p-sizes">Waist 32 · 34 · 36 · 37</p>
       </div>
     </article>
-    <article class="pcard rv">
+    <article class="pcard rv" data-slug="mens-black-wash-jeans" data-cat="Men" data-wash="Black" data-price="1549" data-sizes="32,34,36,37">
       <div class="p-photo">
         <a href="product?p=mens-black-wash-jeans"><img src="assets/men.webp" alt="Men's Black Wash Jeans" loading="lazy" class="" style="filter:brightness(.48) saturate(.35)"></a>
         <span class="badge">Save 25%</span>
@@ -517,7 +542,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
   <div class="sec-head"><h2 class="sec-title left rv">Women's Denim</h2><a class="view-all" href="#contact">View All →</a></div>
   <p class="sec-sub rv" style="text-align:left">High-rise cuts with a shaped fit — skinny, straight and wide leg, in the same six washes.</p>
   <div class="pgrid">
-    <article class="pcard rv">
+    <article class="pcard rv" data-slug="womens-straight-fit-jeans-medium" data-cat="Women" data-wash="Medium" data-price="1399" data-sizes="26,28,30,32,34">
       <div class="p-photo">
         <a href="product?p=womens-straight-fit-jeans-medium"><img src="assets/women.webp" alt="Women's Straight Fit Jeans — Medium" loading="lazy" class=""></a>
         <span class="badge">Save 25%</span>
@@ -531,7 +556,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
         <p class="p-sizes">Waist 26 · 28 · 30 · 32 · 34</p>
       </div>
     </article>
-    <article class="pcard rv">
+    <article class="pcard rv" data-slug="womens-skinny-fit-jeans-dark" data-cat="Women" data-wash="Dark" data-price="1399" data-sizes="26,28,30,32,34">
       <div class="p-photo">
         <a href="product?p=womens-skinny-fit-jeans-dark"><img src="assets/women.webp" alt="Women's Skinny Fit Jeans — Dark" loading="lazy" class="f-dark"></a>
         <span class="badge">Save 25%</span>
@@ -545,7 +570,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
         <p class="p-sizes">Waist 26 · 28 · 30 · 32 · 34</p>
       </div>
     </article>
-    <article class="pcard rv">
+    <article class="pcard rv" data-slug="womens-wide-leg-jeans-light" data-cat="Women" data-wash="Light" data-price="1449" data-sizes="26,28,30,32,34">
       <div class="p-photo">
         <a href="product?p=womens-wide-leg-jeans-light"><img src="assets/women.webp" alt="Women's Wide Leg Jeans — Light" loading="lazy" class="f-light"></a>
         <span class="badge">Save 25%</span>
@@ -559,7 +584,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
         <p class="p-sizes">Waist 26 · 28 · 30 · 32 · 34</p>
       </div>
     </article>
-    <article class="pcard rv">
+    <article class="pcard rv" data-slug="womens-grey-wash-jeans" data-cat="Women" data-wash="Grey" data-price="1449" data-sizes="26,28,30,32,34">
       <div class="p-photo">
         <a href="product?p=womens-grey-wash-jeans"><img src="assets/women.webp" alt="Women's Grey Wash Jeans" loading="lazy" class="" style="filter:saturate(.28) brightness(1.07)"></a>
         <span class="badge">Save 25%</span>
@@ -578,7 +603,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
   <div class="sec-head"><h2 class="sec-title left rv">Kids' Denim</h2><a class="view-all" href="#contact">View All →</a></div>
   <p class="sec-sub rv" style="text-align:left">Sized by age, the way parents actually shop. Soft denim, tough build, adjustable waists.</p>
   <div class="pgrid">
-    <article class="pcard rv">
+    <article class="pcard rv" data-slug="kids-play-jeans-light" data-cat="Kids" data-wash="Light" data-price="849" data-sizes="1–2,3–4,5–6,7–8,9–10">
       <div class="p-photo">
         <a href="product?p=kids-play-jeans-light"><img src="assets/kids.webp" alt="Kids' Play Jeans — Light" loading="lazy" class="f-light"></a>
         <span class="badge">Save 25%</span>
@@ -592,7 +617,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
         <p class="p-sizes">Ages 1–2 · 3–4 · 5–6 · 7–8 · 9–10</p>
       </div>
     </article>
-    <article class="pcard rv">
+    <article class="pcard rv" data-slug="kids-classic-jeans-medium" data-cat="Kids" data-wash="Medium" data-price="899" data-sizes="1–2,3–4,5–6,7–8,9–10">
       <div class="p-photo">
         <a href="product?p=kids-classic-jeans-medium"><img src="assets/kids.webp" alt="Kids' Classic Jeans — Medium" loading="lazy" class=""></a>
         <span class="badge">Save 25%</span>
@@ -606,7 +631,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
         <p class="p-sizes">Ages 1–2 · 3–4 · 5–6 · 7–8 · 9–10</p>
       </div>
     </article>
-    <article class="pcard rv">
+    <article class="pcard rv" data-slug="kids-smart-jeans-dark" data-cat="Kids" data-wash="Dark" data-price="899" data-sizes="1–2,3–4,5–6,7–8,9–10">
       <div class="p-photo">
         <a href="product?p=kids-smart-jeans-dark"><img src="assets/kids.webp" alt="Kids' Smart Jeans — Dark" loading="lazy" class="f-dark"></a>
         <span class="badge">Save 25%</span>
@@ -620,7 +645,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
         <p class="p-sizes">Ages 1–2 · 3–4 · 5–6 · 7–8 · 9–10</p>
       </div>
     </article>
-    <article class="pcard rv">
+    <article class="pcard rv" data-slug="kids-stone-wash-jeans" data-cat="Kids" data-wash="Stone" data-price="899" data-sizes="1–2,3–4,5–6,7–8,9–10">
       <div class="p-photo">
         <a href="product?p=kids-stone-wash-jeans"><img src="assets/kids.webp" alt="Kids' Stone Wash Jeans" loading="lazy" class="" style="filter:brightness(1.27) saturate(.62)"></a>
         <span class="badge">Save 25%</span>
@@ -649,7 +674,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
     <div class="sec-head"><h2 class="sec-title left rv">Denim Shirts</h2><a class="view-all" href="#contact">View All →</a></div>
     <p class="sec-sub rv" style="text-align:left">Button-front denim shirts — wohi export-level kapra, wohi ek grade.</p>
     <div class="pgrid">
-    <article class="pcard rv">
+    <article class="pcard rv" data-slug="mens-denim-shirt-dark" data-cat="Shirts" data-wash="Dark" data-price="1299" data-sizes="S,M,L,XL">
       <div class="p-photo">
         <a href="product?p=mens-denim-shirt-dark"><img src="assets/shirt-men.webp" alt="Men's Denim Shirt — Dark" loading="lazy" class=""></a>
         <span class="badge">Save 25%</span>
@@ -662,7 +687,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
         <p class="p-sizes">S · M · L · XL</p>
       </div>
     </article>
-    <article class="pcard rv">
+    <article class="pcard rv" data-slug="mens-denim-shirt-medium" data-cat="Shirts" data-wash="Medium" data-price="1299" data-sizes="S,M,L,XL">
       <div class="p-photo">
         <a href="product?p=mens-denim-shirt-medium"><img src="assets/shirt-men.webp" alt="Men's Denim Shirt — Medium" loading="lazy" class="" style="filter:brightness(1.16) saturate(.85)"></a>
         <span class="badge">Save 25%</span>
@@ -674,7 +699,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
         <p class="p-sizes">S · M · L · XL</p>
       </div>
     </article>
-    <article class="pcard rv">
+    <article class="pcard rv" data-slug="womens-denim-shirt-light" data-cat="Shirts" data-wash="Light" data-price="1199" data-sizes="S,M,L,XL">
       <div class="p-photo">
         <a href="product?p=womens-denim-shirt-light"><img src="assets/shirt-women.webp" alt="Women's Denim Shirt — Light" loading="lazy" class=""></a>
         <span class="badge">Save 25%</span>
@@ -686,7 +711,7 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
         <p class="p-sizes">S · M · L · XL</p>
       </div>
     </article>
-    <article class="pcard rv">
+    <article class="pcard rv" data-slug="womens-denim-shirt-dark" data-cat="Shirts" data-wash="Dark" data-price="1199" data-sizes="S,M,L,XL">
       <div class="p-photo">
         <a href="product?p=womens-denim-shirt-dark"><img src="assets/shirt-women.webp" alt="Women's Denim Shirt — Dark" loading="lazy" class="" style="filter:brightness(.6) saturate(.85)"></a>
         <span class="badge">Save 25%</span>
@@ -779,6 +804,12 @@ header.site.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.10)}
 </section>
 
 <!-- footer -->
+
+<section class="block wrap" id="recentSec" style="display:none">
+  <div class="sec-head"><h2 class="sec-title left">Recently Viewed</h2></div>
+  <p class="sec-sub" style="text-align:left">Jo products aap ne abhi dekhe</p>
+  <div class="pgrid" id="recentGrid"></div>
+</section>
 <footer id="contact">
   <div class="wrap">
     <div class="fgrid">
@@ -856,6 +887,59 @@ var cc=document.getElementById('cartClose');if(cc)cc.addEventListener('click',fu
 var ov=document.getElementById('cartOv');if(ov)ov.addEventListener('click',function(){openCart(false)});
 var toastT;function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},2200)}
 updateCount();
+})();
+</script>
+
+<script>
+(function(){
+var SECS=['new','men','women','kids','shirts'];
+var cards=[].slice.call(document.querySelectorAll('.pcard'));
+var sizeSet={};cards.forEach(function(c){(c.dataset.sizes||'').split(',').forEach(function(z){if(z)sizeSet[z]=1})});
+var fSize=document.getElementById('fSize');
+Object.keys(sizeSet).sort(function(a,b){var na=parseFloat(a),nb=parseFloat(b);if(!isNaN(na)&&!isNaN(nb))return na-nb;return a.localeCompare(b)}).forEach(function(z){var o=document.createElement('option');o.textContent=z;fSize.appendChild(o)});
+function bucket(p,v){if(v==='u1000')return p<1000;if(v==='m')return p>=1000&&p<1500;if(v==='a1500')return p>=1500;return true}
+function apply(){
+  var cat=document.getElementById('fCat').value,wash=document.getElementById('fWash').value,size=document.getElementById('fSize').value,waist=document.getElementById('fWaist').value,price=document.getElementById('fPrice').value,avail=document.getElementById('fAvail').value,sort=document.getElementById('fSort').value;
+  var shown=0;
+  cards.forEach(function(c){
+    var ok=true;
+    if(cat!=='all'&&c.dataset.cat!==cat)ok=false;
+    if(wash!=='all'&&c.dataset.wash!==wash)ok=false;
+    if(size!=='all'&&(c.dataset.sizes||'').split(',').indexOf(size)<0)ok=false;
+    if(waist!=='all'&&(c.dataset.sizes||'').split(',').indexOf(waist)<0)ok=false;
+    if(!bucket(parseInt(c.dataset.price||'0',10),price))ok=false;
+    if(avail==='out')ok=false;
+    c.style.display=ok?'':'none';if(ok)shown++;
+  });
+  SECS.forEach(function(id){var sec=document.getElementById(id);if(!sec)return;
+    var any=[].slice.call(sec.querySelectorAll('.pcard')).some(function(c){return c.style.display!=='none'});
+    sec.style.display=any?'':'none';});
+  if(sort!=='featured'){
+    SECS.forEach(function(id){var sec=document.getElementById(id);if(!sec)return;var g=sec.querySelector('.pgrid');if(!g)return;
+      var items=[].slice.call(g.querySelectorAll('.pcard'));
+      items.sort(function(a,b){
+        if(sort==='low')return (+a.dataset.price)-(+b.dataset.price);
+        if(sort==='high')return (+b.dataset.price)-(+a.dataset.price);
+        if(sort==='az')return a.dataset.slug.localeCompare(b.dataset.slug);
+        return 0});
+      items.forEach(function(it){g.appendChild(it)});});
+  }
+  document.getElementById('fCount').textContent=shown+' products';
+  document.getElementById('fEmpty').style.display=shown?'none':'block';
+}
+['fSort','fAvail','fCat','fWash','fSize','fWaist','fPrice'].forEach(function(id){document.getElementById(id).addEventListener('change',apply)});
+document.getElementById('fClear').addEventListener('click',function(){['fSort','fAvail','fCat','fWash','fSize','fWaist','fPrice'].forEach(function(id){document.getElementById(id).selectedIndex=0});apply()});
+apply();
+try{
+  var CATALOG={"mens-straight-fit-jeans-dark": {"name": "Men's Straight Fit Jeans \u2014 Dark", "price": 1499, "img": "assets/men.webp"}, "womens-straight-fit-jeans-medium": {"name": "Women's Straight Fit Jeans \u2014 Medium", "price": 1399, "img": "assets/women.webp"}, "kids-classic-jeans-medium": {"name": "Kids' Classic Jeans \u2014 Medium", "price": 899, "img": "assets/kids.webp"}, "mens-slim-fit-jeans-medium": {"name": "Men's Slim Fit Jeans \u2014 Medium", "price": 1499, "img": "assets/men.webp"}, "mens-regular-fit-jeans-light": {"name": "Men's Regular Fit Jeans \u2014 Light", "price": 1449, "img": "assets/men.webp"}, "mens-black-wash-jeans": {"name": "Men's Black Wash Jeans", "price": 1549, "img": "assets/men.webp"}, "womens-skinny-fit-jeans-dark": {"name": "Women's Skinny Fit Jeans \u2014 Dark", "price": 1399, "img": "assets/women.webp"}, "womens-wide-leg-jeans-light": {"name": "Women's Wide Leg Jeans \u2014 Light", "price": 1449, "img": "assets/women.webp"}, "womens-grey-wash-jeans": {"name": "Women's Grey Wash Jeans", "price": 1449, "img": "assets/women.webp"}, "kids-play-jeans-light": {"name": "Kids' Play Jeans \u2014 Light", "price": 849, "img": "assets/kids.webp"}, "kids-smart-jeans-dark": {"name": "Kids' Smart Jeans \u2014 Dark", "price": 899, "img": "assets/kids.webp"}, "kids-stone-wash-jeans": {"name": "Kids' Stone Wash Jeans", "price": 899, "img": "assets/kids.webp"}, "mens-denim-shirt-dark": {"name": "Men's Denim Shirt \u2014 Dark", "price": 1299, "img": "assets/shirt-men.webp"}, "mens-denim-shirt-medium": {"name": "Men's Denim Shirt \u2014 Medium", "price": 1299, "img": "assets/shirt-men.webp"}, "womens-denim-shirt-light": {"name": "Women's Denim Shirt \u2014 Light", "price": 1199, "img": "assets/shirt-women.webp"}, "womens-denim-shirt-dark": {"name": "Women's Denim Shirt \u2014 Dark", "price": 1199, "img": "assets/shirt-women.webp"}};
+  var rec=JSON.parse(localStorage.getItem('vero_recent')||'[]');
+  var grid=document.getElementById('recentGrid'),sec=document.getElementById('recentSec'),n=0;
+  rec.forEach(function(slug){var p=CATALOG[slug];if(!p||n>=4)return;n++;
+    var a=document.createElement('a');a.href='product?p='+slug;a.style.cssText='text-decoration:none;color:inherit';
+    a.innerHTML='<img src="'+p.img+'" alt="" style="width:100%;aspect-ratio:4/4.4;object-fit:cover;border-radius:8px"><div style="font-weight:600;font-size:.88rem;margin-top:7px;line-height:1.3">'+p.name+'</div><div style="font-weight:800;font-size:.88rem">Rs. '+p.price.toLocaleString('en-PK')+'</div>';
+    grid.appendChild(a)});
+  if(n)sec.style.display='';
+}catch(e){}
 })();
 </script>
 </body>
